@@ -1,4 +1,4 @@
---@moods: usable nopower unknown off cooldown sound unlock secret options
+--@moods: usable nopower unknown off cooldown sound unlock secret options painted plain
 -- Revenge, Overpower, Execute (Procs.lua, LibBound ReactiveWatch): shown while the game says the
 -- spell can be used (C_Spell.IsSpellUsable is not secret on Forever)
 local T = dofile(wb.dir .. "/tests/_warrior.lua")
@@ -69,6 +69,21 @@ elseif m == "unlock" then
 elseif m == "secret" then
 	light(true, false)
 	wb.check(not wb.shown(name), "a secret answer: hidden, not guessed")
+elseif m == "painted" then
+	-- the painting by default: the flipbook plays while it shows, stops when it hides
+	local w = ns.reactiveWatches[1]
+	light(true, false)
+	wb.check(w.painted:IsShown() and not w.classic:IsShown(), "painted by default")
+	wb.expect("the painted frame is 64 px", (wb.frame(name):GetWidth()), 64)
+	wb.check(w.loop and w.loop:IsPlaying(), "the loop plays while it shows")
+	light(false, false)
+	wb.check(not w.loop:IsPlaying(), "and stops when it hides")
+elseif m == "plain" then
+	ns.db.revengeReactArt = false
+	light(true, false)
+	local w = ns.reactiveWatches[1]
+	wb.check(w.classic:IsShown() and not w.painted:IsShown(), "Painted off: the game's icon")
+	wb.expect("the plain frame is 44 px", (wb.frame(name):GetWidth()), 44)
 elseif m == "options" then
 	wb.slash("/rage")
 	for i, p in ipairs(ns.optionsState.pages) do if p.title == "Procs" then ns.optionsState.Select(i) end end
@@ -80,5 +95,5 @@ elseif m == "options" then
 	end
 	wb.check(found["Show Revenge"] and found["Show Overpower"] and found["Show Execute"], "the Procs page has a switch for each")
 	wb.check(found["Sound when Revenge is ready"], "and the sound switch")
-	wb.check(not found["Painted Revenge"], "no painting yet: no Painted switch")
+	wb.check(found["Painted Revenge"] and found["Painted Overpower"] and found["Painted Execute"], "a Painted switch for each")
 end
