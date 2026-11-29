@@ -13,6 +13,11 @@ ns.DATA = {
 	-- Linen, Heavy Linen, Wool, Heavy Wool, Silk, Heavy Silk, Mageweave, Heavy Mageweave,
 	-- Runecloth, Heavy Runecloth
 	bandages = { 1251, 2581, 3530, 3531, 6450, 6451, 8544, 8545, 14529, 14530 },
+	-- reactive abilities, lowest rank first (Forever beta IDs from talentsforever data via ForeverAuras;
+	-- not yet checked in game)
+	revenge = { 6572, 6574, 7379, 11600, 11601, 25288 },
+	overpower = { 7384, 7887, 11584, 11585 },
+	execute = { 5308, 20658, 20660, 20661, 20662 },
 }
 
 local function Timer(key, x, y, keep)

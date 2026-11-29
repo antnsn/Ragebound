@@ -1,0 +1,84 @@
+--@moods: usable nopower unknown off cooldown sound unlock secret options
+-- Revenge, Overpower, Execute (Procs.lua, LibBound ReactiveWatch): shown while the game says the
+-- spell can be used (C_Spell.IsSpellUsable is not secret on Forever)
+local T = dofile(wb.dir .. "/tests/_warrior.lua")
+local m = wb.mood
+T.warrior({})
+if m ~= "unknown" then wb.state.spells[6574] = "Revenge" end -- rank 2 known
+wb.login(m == "off" and { saved = { RageboundDB = { revengeReact = false } } } or nil)
+local answer = { usable = false, noPower = false }
+local asked
+local secret = false
+wb.G.C_Spell.IsSpellUsable = function(id)
+	asked = id
+	if secret then return wb.SECRET, wb.SECRET end
+	return answer.usable, answer.noPower
+end
+local played = 0
+rawset(wb.G, "PlaySound", function() played = played + 1 end)
+wb.fire("SPELL_UPDATE_USABLE")
+wb.advance(2)
+secret = m == "secret"
+local ns = wb.ns
+local name = "RageboundRevengeReact"
+wb.check(not wb.shown(name), "nothing to press yet: hidden")
+local function light(u, n) answer.usable, answer.noPower = u, n; wb.fire("SPELL_UPDATE_USABLE"); wb.advance(0.1) end
+if m == "usable" then
+	light(true, false)
+	wb.check(wb.shown(name), "usable: shown")
+	wb.expect("the highest known rank is asked", asked, 6574)
+	light(false, false)
+	wb.check(not wb.shown(name), "no longer usable: hidden")
+elseif m == "nopower" then
+	light(false, true)
+	local w = ns.reactiveWatches[1]
+	wb.check(wb.shown(name) and not w.border:IsShown(), "rage short: shown, dimmed, no lit border")
+elseif m == "unknown" then
+	light(true, false)
+	wb.check(not wb.shown(name), "Revenge not learned: hidden")
+elseif m == "off" then
+	light(true, false)
+	wb.check(not wb.shown(name), "switched off: hidden")
+elseif m == "cooldown" then
+	light(true, false)
+	wb.fire("UNIT_SPELLCAST_SUCCEEDED", "player", "cast-1", 6574)
+	wb.advance(0.1)
+	wb.check(not wb.shown(name), "just cast: hidden for its cooldown")
+	wb.advance(5.2)
+	wb.check(wb.shown(name), "cooldown over and still usable: shown again")
+	wb.fire("UNIT_SPELLCAST_SUCCEEDED", "party1", "cast-2", 6574)
+	wb.advance(0.1)
+	wb.check(wb.shown(name), "someone else's cast does not count")
+elseif m == "sound" then
+	wb.expect("sound off by default", ns.db.revengeReactSound, false)
+	light(true, false)
+	wb.expect("off: no sound", played, 0)
+	light(false, false)
+	ns.db.revengeReactSound = true
+	light(true, false)
+	wb.expect("on: one sound when it lights up", played, 1)
+	wb.fire("UNIT_POWER_FREQUENT", "player"); wb.advance(0.1)
+	wb.expect("still lit: no second sound", played, 1)
+	light(false, true)
+	light(true, false)
+	wb.expect("lit again after rage was short: one more", played, 2)
+elseif m == "unlock" then
+	wb.slash("/rage unlock")
+	wb.advance(0.1)
+	wb.check(wb.shown(name), "unlocked: shown to place it")
+elseif m == "secret" then
+	light(true, false)
+	wb.check(not wb.shown(name), "a secret answer: hidden, not guessed")
+elseif m == "options" then
+	wb.slash("/rage")
+	for i, p in ipairs(ns.optionsState.pages) do if p.title == "Procs" then ns.optionsState.Select(i) end end
+	local found = {}
+	for _, f in ipairs(wb.frames()) do
+		for _, r in ipairs(f.__regions or {}) do
+			if r.__text and r:IsVisible() then found[r.__text] = true end
+		end
+	end
+	wb.check(found["Show Revenge"] and found["Show Overpower"] and found["Show Execute"], "the Procs page has a switch for each")
+	wb.check(found["Sound when Revenge is ready"], "and the sound switch")
+	wb.check(not found["Painted Revenge"], "no painting yet: no Painted switch")
+end
