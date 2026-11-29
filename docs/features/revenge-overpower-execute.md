@@ -13,7 +13,8 @@ shows each one while you can press it, **in combat too**.
 
 ## What it shows
 
-- **The ability's icon with a lit border** while you can use it.
+- **A painted icon** (on by default) while you can use it: Revenge an angry eye whose iris flares, Overpower a great sword with light running up the blade, Execute a blade in flames with a flash at its point.
+- **The plain look** (untick **Painted <ability>**): the game's icon with a lit border.
 - **Dimmed blue** while it is up but your rage is short.
 - Nothing while it is on cooldown after you used it, or while you are in the wrong stance.
 
@@ -24,5 +25,7 @@ Each icon shows only once you have learned the ability. Move them with `/rage un
 
 ## Settings
 
-In `/rage`, page **Procs**, for each of the three: **Show <ability>** (on by default) and
-**Sound when <ability> is ready** (off by default; once each time it lights up).
+In `/rage`, page **Procs**, for each of the three: **Show <ability>** and **Painted <ability>**
+(both on by default), and **Sound when <ability> is ready** (off by default; once each time it lights up).
+
+The icons are Ragebound paintings; their light, sparks and glow are laid on in `tools/react_art`.
