@@ -18,4 +18,5 @@ Buffs.lua
 Gear.lua
 Stone.lua
 Bandages.lua
+Procs.lua
 Options.lua

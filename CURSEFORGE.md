@@ -30,6 +30,7 @@ Ragebound keeps Battle Shout up and your kit in order: a card when Battle Shout 
 - **Press Escape**: beside the game menu you get your Hearthstone.
 
 ## Also in it
+- **Revenge, Overpower and Execute**: each icon shows while you can press it, in combat too; dimmed while rage is short, and a sound if you like. Procs page.
 - **Buff key** (Extras page): out of combat, each press casts the next thing a card asks for.
 - **Well Rested and Well Fed**: a countdown before they run out, with a sound if you like.
 - **Camp Benefits**: a countdown before the campfire buff runs out, and which ticked camp features it lacks.
