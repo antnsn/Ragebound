@@ -140,9 +140,9 @@ class Icon:
         return out, glint
 
     def wisp_layer(self, ph):
-        layer = Image.new("RGBA", (N, N), (0, 0, 0, 0))
-        d = ImageDraw.Draw(layer)
         col, core = tuple(self.cfg["wisp"]), tuple(self.cfg["wisp_core"])
+        layer = Image.new("RGBA", (N, N), col + (0,))   # transparent in the wisp colour: blurs keep it
+        d = ImageDraw.Draw(layer)
         for w in self.wisps:
             age = (ph - w["off"]) % 1.0
             if age >= w["life"]:
@@ -171,7 +171,7 @@ class Icon:
 
     def glint_layer(self, strength):
         """A four-pointed star of light on the tip."""
-        layer = Image.new("RGBA", (N, N), (0, 0, 0, 0))
+        layer = Image.new("RGBA", (N, N), (255, 245, 210, 0))   # transparent in the star colour: blurs keep it
         if strength < 0.02:
             return layer
         d = ImageDraw.Draw(layer)
