@@ -66,6 +66,9 @@ elseif m == "unlock" then
 	wb.slash("/rage unlock")
 	wb.advance(0.1)
 	wb.check(wb.shown(name), "unlocked: shown to place it")
+	local w = ns.reactiveWatches[1]
+	wb.expect("unlocked: the painting's still, not the sheet", w.paintTex:GetTexture(), ns.MEDIA .. "Revenge")
+	wb.check(not (w.loop and w.loop:IsPlaying()), "and no flipbook running")
 elseif m == "secret" then
 	light(true, false)
 	wb.check(not wb.shown(name), "a secret answer: hidden, not guessed")
@@ -76,8 +79,10 @@ elseif m == "painted" then
 	wb.check(w.painted:IsShown() and not w.classic:IsShown(), "painted by default")
 	wb.expect("the painted frame is 64 px", (wb.frame(name):GetWidth()), 64)
 	wb.check(w.loop and w.loop:IsPlaying(), "the loop plays while it shows")
+	wb.expect("on the sheet", w.paintTex:GetTexture(), ns.MEDIA .. "RevengeLoop")
 	light(false, false)
 	wb.check(not w.loop:IsPlaying(), "and stops when it hides")
+	wb.expect("back on the still", w.paintTex:GetTexture(), ns.MEDIA .. "Revenge")
 elseif m == "plain" then
 	ns.db.revengeReactArt = false
 	light(true, false)
