@@ -25,6 +25,12 @@ Battle Shout lasts 2 minutes (3 with Booming Voice), so it drops all the time, a
 
 The card goes away as soon as Battle Shout is back on you.
 
+**Three looks** (**Look** on the Buffs page): **Card** (the card above), **Default** (the game's
+Battle Shout icon alone, lit once you have the rage, the time or "Missing" under it) or **Painted**
+(a painted warrior roaring, the shout streaming out of the mouth and the eye blazing while you can
+shout; grey and still while you can't). The icon and the painting have a frame of their own: move it
+with `/rage unlock`.
+
 ## How to use it
 
 1. Play as usual. Nothing shows out of combat, or while Battle Shout has more than 30 seconds left.
@@ -44,6 +50,7 @@ In `/rage`, page **Buffs**, section **Battle Shout**:
 | Show | On | Watches Battle Shout at all. Off means no card and no messages. |
 | Sound | Off | Plays the raid warning sound with the messages. |
 | When missing | On | Shows the **Missing** card when Battle Shout is gone (and, out of combat, the one-time "is gone, rebuff" message). Off: you only get the warning and countdown before it runs out. |
+| Look | Card | **Card**, **Default** (the game's icon alone) or **Painted** (the painting alone, moving while you can shout). |
 | Only in combat | On | The card and messages only during a fight. Off: also out of combat, where a click casts it. |
 
 ## Good to know

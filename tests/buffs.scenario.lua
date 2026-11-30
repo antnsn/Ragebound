@@ -1,4 +1,4 @@
---@moods: fresh missing buffed rank off expiring quiet combat rage cast talent ends options quietgone
+--@moods: fresh missing buffed rank off expiring quiet combat rage cast talent ends options quietgone lookcard lookicon lookpainted lookoption
 -- Battle Shout: by default a card only in combat (when it's cast), missing or running out; the
 -- old out-of-combat card ("Only in combat" off) for missing, rank and expiring
 local T = dofile(wb.dir .. "/tests/_warrior.lua")
@@ -18,6 +18,8 @@ local db = {}
 if m == "off" then db.battleShout = false end
 if m == "missing" or m == "rank" or m == "expiring" then db.battleShoutCombat = false end
 if m == "quietgone" then db.wellFedCombat, db.wellFedKeep = true, false end
+if m == "lookicon" then db.battleShoutLook = "icon" end
+if m == "lookpainted" then db.battleShoutLook = "painted" end
 wb.login({ saved = { RageboundDB = db } })
 wb.advance(7)
 local shout = wb.shown("RageboundBattleShoutFrame")
@@ -116,9 +118,61 @@ elseif m == "options" then
 	end
 	for i, pg in ipairs(opt.pages) do if pg.title == "Buffs" then opt.Select(i); Collect(pg.frame) end end
 	wb.check(text:find("Only in combat", 1, true) ~= nil, "the Buffs page has the toggle")
+elseif m:find("^look") then -- below
 else
 	wb.expect("card when missing", shout, true)
 	wb.check(card.statusText:GetText():find("10 rage", 1, true), "says it costs rage")
 	local want = m == "rank" and "Battle Shout (Rank 3)" or "Battle Shout"
 	wb.check(T.macroFor("/cast [nocombat,@player] " .. want), "a click casts the best rank known")
+end
+
+-- the look (LibBound 54): Card, Default (the game's icon alone) or Painted (the painting alone)
+if m == "lookcard" or m == "lookicon" or m == "lookpainted" or m == "lookoption" then
+	local ns = wb.ns
+	local t = ns.buffTimers.battleShout
+	local icon = "RageboundBattleShoutFrameIcon"
+	wb.combat(true); wb.advance(1.5)
+	if m == "lookcard" then
+		wb.expect("by default the card", ns.db.battleShoutLook, "card")
+		wb.check(wb.shown("RageboundBattleShoutFrame") and not wb.shown(icon), "missing in combat: the card, not the icon")
+	elseif m == "lookicon" then
+		local c = t.Compact()
+		wb.check(wb.shown(icon) and not wb.shown("RageboundBattleShoutFrame"), "Default: the icon alone")
+		wb.check(c.icon:IsShown() and not c.paint:IsShown(), "the game's icon, not the painting")
+		wb.check(c.statusText:GetText():find("Missing"), "with the status under it")
+		wb.check(not c.border:IsShown(), "no rage: not lit")
+		ns.db.battleShoutIconPoint = { "CENTER", "UIParent", "CENTER", 300, 300 }
+		wb.combat(false); ns.ResetPositions(); wb.combat(true); wb.advance(0.2)
+		wb.expect("Reset positions brings the icon back to the card's place", ns.db.battleShoutIconPoint[4], ns.defaults.battleShoutPoint[4])
+		wb.state.player.power = 50; wb.fire("UNIT_POWER_FREQUENT", "player"); wb.advance(0.2)
+		wb.check(c.border:IsShown(), "rage for it: lit")
+		-- the countdown ticks every second on the icon frame too
+		wb.combat(false); ns.db.battleShoutCombat = false
+		wb.state.auras.player = { wb.aura("Battle Shout", 6673, 20) }
+		wb.fire("UNIT_AURA", "player"); wb.advance(1.1)
+		local t1 = c.statusText:GetText()
+		wb.advance(2.1)
+		wb.check(t1:find("left") and c.statusText:GetText() ~= t1, "the time left counts down every second (" .. t1 .. ")")
+	elseif m == "lookpainted" then
+		local c = t.Compact()
+		wb.check(wb.shown(icon) and c.paint:IsShown() and not c.icon:IsShown(), "Painted: the painting alone")
+		wb.expect("no rage: the still", c.paint:GetTexture(), ns.MEDIA .. "BattleShout")
+		wb.state.player.power = 50; wb.fire("UNIT_POWER_FREQUENT", "player"); wb.advance(0.2)
+		wb.check(c.loop() and c.loop():IsPlaying(), "rage for it: the painting moves")
+		wb.expect("on the sheet while it plays", c.paint:GetTexture(), ns.MEDIA .. "BattleShoutLoop")
+		ns.db.battleShoutLook = "card"; t:Update(); wb.advance(0.2)
+		wb.check(wb.shown("RageboundBattleShoutFrame") and not wb.shown(icon), "switched to Card: the card at once")
+		wb.check(not c.loop():IsPlaying(), "and the painting stops")
+	elseif m == "lookoption" then
+		wb.combat(false); wb.advance(0.5)
+		wb.slash("/rage")
+		for i, pg in ipairs(ns.optionsState.pages) do if pg.title == "Buffs" then ns.optionsState.Select(i) end end
+		local found = {}
+		for _, f in ipairs(wb.frames()) do
+			for _, r in ipairs(f.__regions or {}) do
+				if r.__text and r:IsVisible() then found[(r.__text:gsub("|c%x%x%x%x%x%x%x%x[<>]|r", ""):match("^%s*(.-)%s*$"))] = true end
+			end
+		end
+		wb.check(found["Look"] and found["Card"], "the Buffs page has the Look choice")
+	end
 end

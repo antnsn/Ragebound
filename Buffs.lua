@@ -16,14 +16,17 @@ end
 
 local BUFFS = {
 	{ key = "battleShout", frame = "RageboundBattleShoutFrame", label = "Battle Shout", icon = 132333,
-		list = D.battleShout, duration = 120, cost = 10 },
+		list = D.battleShout, duration = 120, cost = 10,
+		-- the maintainer's painting with its life laid on (tools/react_art): the Painted look
+		art = { size = 56, file = ns.MEDIA .. "BattleShout",
+			loop = { file = ns.MEDIA .. "BattleShoutLoop", cols = 16, rows = 8, frames = 96, duration = 4 } } },
 }
 ns.BUFFS = BUFFS
 
 for _, b in ipairs(BUFFS) do
 	ns.MakeBuffTimer({
 		key = b.key, point = b.key .. "Point", frameName = b.frame,
-		label = b.label, icon = b.icon,
+		label = b.label, icon = b.icon, art = b.art,
 		names = function() return { BuffName(b.list, b.label) } end,
 		active = function() return ns.BestRank(b.list) ~= nil end,
 		cast = function() return Name(b.list) end,

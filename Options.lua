@@ -15,6 +15,7 @@ local function BuffPage(UI)
 		p:Add(34)
 		p:Add(select(2, UI.DBToggle(p, 0, p.y, W, b.key .. "Combat", "Only in combat",
 			"You shout in the fight: out of combat the card stays quiet.", function() ns.UpdateBuffTimers() end)) + 6)
+		if b.art then ns.BuffLookOption(p, UI, b.key) end
 	end
 	p:Add(UI.Note(p, p.y, "In combat the card is a reminder (it glows once you have the rage): cast from your bars."))
 end
