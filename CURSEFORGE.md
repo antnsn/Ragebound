@@ -62,6 +62,12 @@ Ragebound is one of the Bound addons, one per class, built on the same core: Lig
 
 ## Changelog
 <!-- changelog:start -->
+### 0.2.3
+
+- **Battle Shout lasts 3 minutes on Forever** (2 in Classic): the timer after a shout in combat and the texts now count 3 minutes.
+- **/rage procs** prints what the proc watches set up, for bug reports. From LibBound.
+- Option descriptions that wrap to a third line no longer run into the switch below. From LibBound.
+
 ### 0.2.2
 
 - **Hide buff cards while mounted** and **in cities and inns** (Skin page, General; both off by default): the buff cards and their warnings wait until you get off or leave town. From LibBound.

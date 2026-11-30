@@ -16,7 +16,7 @@ end
 
 local BUFFS = {
 	{ key = "battleShout", frame = "RageboundBattleShoutFrame", label = "Battle Shout", icon = 132333,
-		list = D.battleShout, duration = 120, cost = 10,
+		list = D.battleShout, duration = 180, cost = 10, -- 3 min on Forever (2 in Classic)
 		-- the maintainer's painting with its life laid on (tools/react_art): the Painted look
 		art = { size = 56, file = ns.MEDIA .. "BattleShout",
 			loop = { file = ns.MEDIA .. "BattleShoutLoop", cols = 16, rows = 8, frames = 96, duration = 4 } } },

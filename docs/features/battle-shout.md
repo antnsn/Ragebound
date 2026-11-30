@@ -7,7 +7,7 @@ description: A card in combat when Battle Shout is missing or has 30 seconds lef
 
 # Battle Shout
 
-Battle Shout lasts 2 minutes (3 with Booming Voice), so it drops all the time, and you shout it in the fight, where you have rage. Ragebound watches it on you. In combat, when it runs low or drops off, a card shows up and glows once you have the 10 rage for it.
+Battle Shout lasts 3 minutes on Forever (longer with Booming Voice), so it drops all the time, and you shout it in the fight, where you have rage. Ragebound watches it on you. In combat, when it runs low or drops off, a card shows up and glows once you have the 10 rage for it.
 
 ## What it does
 

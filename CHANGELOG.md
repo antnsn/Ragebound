@@ -1,7 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.2.3
 
+- **Battle Shout lasts 3 minutes on Forever** (2 in Classic): the timer after a shout in combat and the texts now count 3 minutes.
 - **/rage procs** prints what the proc watches set up, for bug reports. From LibBound.
 - Option descriptions that wrap to a third line no longer run into the switch below. From LibBound.
 
