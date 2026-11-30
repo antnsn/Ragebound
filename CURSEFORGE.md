@@ -31,6 +31,7 @@ Ragebound keeps Battle Shout up and your kit in order: a card when Battle Shout 
 - **Press Escape**: beside the game menu you get your Hearthstone.
 
 ## Also in it
+- **Riding or in town**: buff cards can wait while you're mounted or in a city or inn (Skin page, off by default).
 - **Revenge, Overpower and Execute**: each shows while you can press it, in combat too, as a painted icon that moves (or the game's icon); dimmed while rage is short, and a sound if you like. Procs page.
 - **Buff key** (Extras page): out of combat, each press casts the next thing a card asks for.
 - **Well Rested and Well Fed**: a countdown before they run out, with a sound if you like.
