@@ -82,7 +82,7 @@ elseif m == "cast" or m == "talent" then
 	wb.fire("UNIT_SPELLCAST_SUCCEEDED", "player", "cast-1", 6673)
 	wb.advance(1)
 	wb.expect("shouted in combat: the card goes", wb.shown("RageboundBattleShoutFrame"), false)
-	wb.advance(m == "talent" and 120 or 95)
+	wb.advance(m == "talent" and 120 or 155) -- a shout lasts 3 min on Forever: 25 s left
 	if m == "talent" then
 		wb.expect("3-minute shout (seen before the fight): still quiet at 2 minutes", wb.shown("RageboundBattleShoutFrame"), false)
 		wb.advance(35)

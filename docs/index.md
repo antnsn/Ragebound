@@ -18,7 +18,7 @@ The warrior helper for World of Warcraft: Forever.
 
 ## Why Ragebound exists
 
-A warrior has a short list of chores. Battle Shout lasts 2 minutes and drops all the time. Gear wears down until something breaks in the middle of a dungeon. Bandages run out right when you need one. A sharpening stone wears off after 30 minutes.
+A warrior has a short list of chores. Battle Shout lasts 3 minutes and drops all the time. Gear wears down until something breaks in the middle of a dungeon. Bandages run out right when you need one. A sharpening stone wears off after 30 minutes.
 
 Ragebound watches all of that. It shows a card when Battle Shout is missing or about to run out, and you click the card to cast it. It warns you before your gear breaks and before your bandages run out. If you want, it also tells you when your weapon has no stone on it, and puts one on with a click. It only loads on warriors.
 
