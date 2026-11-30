@@ -24,7 +24,7 @@ Ragebound keeps Battle Shout up and your kit in order: a card when Battle Shout 
 ## Rage bar
 - **Your rage in a bar of its own**, with the number on it and a glow at full rage. Shown while you have rage or are in combat.
 - **Horizontal or vertical**, movable and resizable like the cards.
-- Painted in the Rage skin; a plain bar in the Blizzard and Flat skins.
+- **Painted or flat**: painted in the Rage skin, plain in Blizzard and Flat, or pick Painted or Flat whatever the skin.
 
 ## Travel
 - **Press Escape**: beside the game menu you get your Hearthstone.

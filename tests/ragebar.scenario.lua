@@ -1,4 +1,4 @@
---@moods: idle some full combat always off number vertical secret secretidle unlocked change flat blizzard flatvertical
+--@moods: idle some full combat always off number vertical secret secretidle unlocked change flat blizzard flatvertical pickflat pickpainted lookoption
 -- the rage bar (LibBound): Marius' bar, filled to your rage, the number on it, a glowing line at
 -- the fill's end and a glow round it at full; shown in combat or while you have rage
 local T = dofile(wb.dir .. "/tests/_warrior.lua")
@@ -7,7 +7,8 @@ T.warrior({ 6673 })
 local p = wb.state.player
 p.powerType, p.powerMax = 1, 100
 p.power = ({ idle = 0, some = 40, full = 100, combat = 0, always = 0, off = 40, number = 40, vertical = 40,
-	secret = 40, secretidle = 40, unlocked = 0, change = 0, flat = 100, blizzard = 40, flatvertical = 40 })[m]
+	secret = 40, secretidle = 40, unlocked = 0, change = 0, flat = 100, blizzard = 40, flatvertical = 40,
+	pickflat = 40, pickpainted = 40, lookoption = 40 })[m]
 if m == "secret" or m == "secretidle" then p.secretPower = true end
 local db = {}
 if m == "always" then db.powerAlways = true end
@@ -16,6 +17,8 @@ if m == "number" then db.powerNumber = false end
 if m == "vertical" or m == "flatvertical" then db.powerVertical = true end
 if m == "flat" or m == "flatvertical" then db.skin = "flat" end
 if m == "blizzard" then db.skin = "blizzard" end
+if m == "pickflat" then db.powerLook = "flat" end -- the bar's own pick, in the Rage skin
+if m == "pickpainted" then db.skin = "flat"; db.powerLook = "painted" end
 wb.login({ saved = { RageboundDB = db } })
 if m == "combat" or m == "secret" then wb.combat(true) end
 local function Rage(n) p.power = n; wb.fire("UNIT_POWER_FREQUENT", "player", "RAGE") end
@@ -91,6 +94,23 @@ elseif m == "change" then
 	wb.expect("full glow", bar.full:IsShown(), true)
 	Rage(0)
 	wb.expect("spent, out of combat: hidden", wb.shown("RageboundPowerBar"), false)
+elseif m == "pickflat" then
+	wb.expect("Flat picked for the bar: flat in the Rage skin", bar.look, "flat")
+elseif m == "pickpainted" then
+	wb.expect("Painted picked for the bar: painted in the Flat skin", bar.look, "painted")
+elseif m == "lookoption" then
+	wb.expect("by default the bar follows the skin", wb.ns.db.powerLook, "skin")
+	wb.expect("painted in the Rage skin", bar.look, "painted")
+	wb.slash("/rage")
+	for i, pg in ipairs(wb.ns.optionsState.pages) do if pg.title == "Rage bar" then wb.ns.optionsState.Select(i) end end
+	local found = {}
+	for _, f in ipairs(wb.frames()) do
+		for _, r in ipairs(f.__regions or {}) do
+			if r.__text and r:IsVisible() then found[(r.__text:gsub("|c%x%x%x%x%x%x%x%x[<>]|r", ""):match("^%s*(.-)%s*$"))] = true end
+		end
+	end
+	wb.check(found["Look"] and found["As the skin"], "the Rage bar page has the Look choice")
+	wb.check(not found["Reload to switch the bar's look."], "no reload asked while nothing changed")
 end
 
 for _, bad in ipairs({ "AnimGroup:SetLoopType", "Anim:SetScale" }) do
