@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Rage bar look**: pick **Painted** or **Flat** for the rage bar whatever the skin (**Look** on the Rage bar page). From LibBound.
 - **Revenge, Overpower and Execute** (new **Procs** page): each shows as an icon while you can press it, in combat too: Revenge after you block, dodge or parry, Overpower after your target dodges, Execute below 20% health. Dimmed while rage is short, hidden while on cooldown. **Sound when ... is ready** per ability, off by default. From LibBound 50.
 - **Painted icons** for all three, on by default: Revenge an angry eye whose iris flares, Overpower a great sword with light running up the blade, Execute a blade in flames with a flash at its point. **Painted ...** on the Procs page switches each back to the game's icon.
 
