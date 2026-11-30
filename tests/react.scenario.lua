@@ -1,4 +1,4 @@
---@moods: usable nopower unknown off cooldown sound unlock secret options painted plain
+--@moods: usable nopower unknown off cooldown sound unlock secret options painted plain lateevent
 -- Revenge, Overpower, Execute (Procs.lua, LibBound ReactiveWatch): shown while the game says the
 -- spell can be used (C_Spell.IsSpellUsable is not secret on Forever)
 local T = dofile(wb.dir .. "/tests/_warrior.lua")
@@ -89,6 +89,17 @@ elseif m == "plain" then
 	local w = ns.reactiveWatches[1]
 	wb.check(w.classic:IsShown() and not w.painted:IsShown(), "Painted off: the game's icon")
 	wb.expect("the plain frame is 44 px", (wb.frame(name):GetWidth()), 44)
+elseif m == "lateevent" then
+	-- no event at all: out of combat it waits for one, in combat it asks again by itself
+	answer.usable = true
+	wb.advance(0.5)
+	wb.check(not wb.shown(name), "out of combat, no event: not asked again")
+	wb.combat(true)
+	wb.advance(0.15)
+	wb.check(wb.shown(name), "in combat: shown within a tenth of a second, without the event")
+	answer.usable = false
+	wb.advance(0.15)
+	wb.check(not wb.shown(name), "and gone as fast")
 elseif m == "options" then
 	wb.slash("/rage")
 	for i, p in ipairs(ns.optionsState.pages) do if p.title == "Procs" then ns.optionsState.Select(i) end end
