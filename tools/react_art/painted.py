@@ -1,4 +1,4 @@
-"""Ragebound's painted reactive icons: the maintainer's paintings (one per ability, next to this
+"""Ragebound's painted icons (the same script as the other Bound addons' tools/react_art): the maintainer's paintings (one per ability, next to this
 script), brought to life the way Felbound's Nightfall and Stormbound's Maelstrom hammer were: the
 painting stays sharp and still, the life is laid on top.
 
@@ -30,7 +30,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 # on the fire and on the rest, the wisps. wisp_from: "fire" (off the flames) or "edge" (the outline);
 # wisp_dir: None (torn back against the sweep) or a direction such as (0, -1) (rising).
 # sweep_gain: how strong the light is. spot: a glow that flares in time with the glint
-# (centre, radius, colour), such as an eye.
+# (centre, radius, colour), such as an eye. glint_col: the star's colour. wisp_from "bright" (off the
+# brightest paint) with wisp_dir "radial": sparks thrown out from wisp_center (default the glint).
 ART = {
     "execute": dict(name="Execute", back=(0.86, 0.16), tip=(0.06, 0.94),
                     halo_wide=(200, 20, 10), halo_tight=(255, 120, 30),
@@ -48,6 +49,14 @@ ART = {
                       fire_light=(220, 235, 255), metal_light=(235, 245, 255), sweep_gain=0.8,
                       wisp=(90, 150, 255), wisp_core=(235, 245, 255), wisp_from="edge", wisps=30,
                       wisp_size=(2.0, 3.6), seed=11),
+    # a warrior roaring: the shout streams out of the mouth in bands of light, the eye blazes, sparks
+    # fly off the rays
+    "battle-shout": dict(name="BattleShout", back=(0.44, 0.55), tip=(0.03, 0.52), glint=(0.40, 0.55),
+                         halo_wide=(255, 120, 20), halo_tight=(255, 200, 90),
+                         fire_light=(255, 250, 200), metal_light=(255, 215, 160), sweep_gain=0.7,
+                         wisp=(255, 160, 40), wisp_core=(255, 245, 200), wisp_from="fire", wisp_dir=(-1, 0),
+                         wisps=30, wisp_size=(2.5, 5.0),
+                         spot=((0.575, 0.29), 0.07, (255, 250, 200)), spot_mask="bright", seed=21),
 }
 
 
@@ -98,18 +107,23 @@ class Icon:
         yy, xx = np.mgrid[0:N, 0:N].astype(np.float32)
         self.U = ((xx - self.back[0]) * self.ax[0] + (yy - self.back[1]) * self.ax[1]) / self.len   # 0 back, 1 tip
         self.glint_u = float((self.glint_pt - self.back) @ self.ax) / self.len
+        self.burst = np.array(cfg.get("wisp_center", cfg.get("glint", cfg["tip"]))) * N * MARGIN + off
+        self.glint_col = tuple(cfg.get("glint_col", (255, 245, 210)))
         self.SPOT = None
         if cfg.get("spot"):
             (sx, sy), sr, scol = cfg["spot"]
             cx, cy, rr = sx * N * MARGIN + off, sy * N * MARGIN + off, sr * N * MARGIN
-            # only the iris: paint greener than it is red, near the centre
-            iris = band(c[..., 1] - c[..., 0], 5, 40)
+            # what the spot lights: an iris (greener than red) or the brightest paint (eyes of light)
+            if cfg.get("spot_mask") == "bright":
+                iris = band(self.LUM, 0.80, 0.95)
+            else:
+                iris = band(c[..., 1] - c[..., 0], 5, 40)
             self.SPOT = np.exp(-(((xx - cx) ** 2 + (yy - cy) ** 2) / (rr * rr))) * self.A * iris
             self.spot_col = np.array(scol, np.float32)
         self.HALO_W = blur(self.A, 16)
         self.HALO_T = blur(self.A, 5)
         self.rng = np.random.default_rng(cfg["seed"])
-        src_mask = self.FIRE if cfg.get("wisp_from", "fire") == "fire" else self.A
+        src_mask = {"fire": self.FIRE, "bright": band(self.LUM, 0.55, 0.85) * self.A}.get(cfg.get("wisp_from", "fire"), self.A)
         edge = np.clip(src_mask - blur(src_mask, 3), 0, 1) * 3
         ys, xs = np.nonzero(edge > 0.4)
         count, small = cfg.get("wisps", 24), cfg.get("wisp_size", (5.0, 9.0))
@@ -150,7 +164,14 @@ class Icon:
             t = age / w["life"]
             b = min(1.0, t * 6) * (1 - t) ** 1.4
 
-            way = (np.array(self.cfg["wisp_dir"]) * 0.85 + w["out"] * 0.35) if self.cfg.get("wisp_dir") else (-self.ax * 0.8 + w["out"] * 0.5)
+            wd = self.cfg.get("wisp_dir")
+            if wd == "radial":  # thrown out from the glint (a star's sparks)
+                rel = w["p"] - self.burst
+                way = rel / (np.linalg.norm(rel) + 1e-6) * 1.1
+            elif wd:
+                way = np.array(wd) * 0.85 + w["out"] * 0.35
+            else:
+                way = -self.ax * 0.8 + w["out"] * 0.5
 
             def pos(tt):  # torn back against the strike (or rising), and out from it
                 return (w["p"] + way * w["speed"] * tt
@@ -171,7 +192,8 @@ class Icon:
 
     def glint_layer(self, strength):
         """A four-pointed star of light on the tip."""
-        layer = Image.new("RGBA", (N, N), (255, 245, 210, 0))   # transparent in the star colour: blurs keep it
+        gc = self.glint_col
+        layer = Image.new("RGBA", (N, N), gc + (0,))   # transparent in the star colour: blurs keep it
         if strength < 0.02:
             return layer
         d = ImageDraw.Draw(layer)
@@ -181,7 +203,7 @@ class Icon:
         for dx, dy in ((1, 0), (0, 1), (0.7, 0.7), (0.7, -0.7)):
             s = L if dx * dy == 0 else L * 0.5
             d.polygon([(x - dx * s, y - dy * s), (x - dy * w, y + dx * w), (x + dx * s, y + dy * s), (x + dy * w, y - dx * w)],
-                      fill=(255, 245, 210, a))
+                      fill=gc + (a,))
         r = 6 * (0.5 + strength)
         d.ellipse([x - r, y - r, x + r, y + r], fill=(255, 255, 240, a))
         out = Image.new("RGBA", (N, N), (0, 0, 0, 0))

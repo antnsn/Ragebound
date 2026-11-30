@@ -13,6 +13,7 @@ Ragebound keeps Battle Shout up and your kit in order: a card when Battle Shout 
 ## Battle Shout
 - A card when **Battle Shout** is missing or has 30 seconds left. Click it to cast the best rank you know.
 - It costs 10 rage, so out of combat you may need to build rage first.
+- **Three looks**: the card, the game's icon alone, or a painted roaring warrior that moves while you can shout.
 
 ## Gear
 - **Durability**: a card when any equipped item drops to 25% or less (you pick the percentage). It names the worst item, and turns red once something is broken.
