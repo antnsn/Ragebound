@@ -62,6 +62,10 @@ Ragebound is one of the Bound addons, one per class, built on the same core: Lig
 
 ## Changelog
 <!-- changelog:start -->
+### 0.2.2
+
+- **Hide buff cards while mounted** and **in cities and inns** (Skin page, General; both off by default): the buff cards and their warnings wait until you get off or leave town. From LibBound.
+
 ### 0.2.1
 
 - **Battle Shout looks** (**Look** on the Buffs page): the card, the game's icon alone, or a painting of a roaring warrior that moves while you can shout. From LibBound.
