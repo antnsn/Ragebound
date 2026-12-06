@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **Right-click a card to dismiss it** until it is fixed: it stays away through a fight or a ride, and comes back the next time it is needed. A right-click never casts. From LibBound 62.
+
 ## 0.2.3
 
 - **Battle Shout lasts 3 minutes on Forever** (2 in Classic): the timer after a shout in combat and the texts now count 3 minutes.
