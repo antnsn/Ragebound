@@ -21,3 +21,4 @@ Ragebound does a few small warrior jobs for you. Each page below covers one of t
 - [Explanations](explanations.html): what each card and button does, in the tooltip.
 - [Frames and minimap](frames-and-minimap.html): moving and resizing frames, the grid, and the minimap button.
 - [Skins](skins.html): Rage, classic Blizzard or flat.
+- [DoT timers](dots.html): your Rend, Sunder Armor and shouts on the target with the time left, as bars or a timeline.

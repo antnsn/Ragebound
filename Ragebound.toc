@@ -19,4 +19,5 @@ Gear.lua
 Stone.lua
 Bandages.lua
 Procs.lua
+Dots.lua
 Options.lua
