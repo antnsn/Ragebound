@@ -28,6 +28,7 @@ Everything in Ragebound can be set in the options window (`/rage`). These chat c
 | `/rage grid` | Turns snapping to the grid on or off. |
 | `/rage grid 30` | Sets the grid size (4 to 100) and turns snapping on. |
 | `/rage minimap` | Shows or hides the minimap button. |
+| `/rage stats` | Shows or hides the [stats panel](features/stats.html) beside the character sheet. |
 
 ## Tooltips
 

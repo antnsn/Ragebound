@@ -22,3 +22,4 @@ Ragebound does a few small warrior jobs for you. Each page below covers one of t
 - [Frames and minimap](frames-and-minimap.html): moving and resizing frames, the grid, and the minimap button.
 - [Skins](skins.html): Rage, classic Blizzard or flat.
 - [DoT timers](dots.html): your Rend, Sunder Armor and shouts on the target with the time left, as bars.
+- [Stats](stats.html): the stats your spec gears for, in a panel beside the character sheet.
