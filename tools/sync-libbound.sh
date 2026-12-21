@@ -12,6 +12,8 @@ if [ ! -f "$src/tests/layout.lua" ]; then echo "$src has no tests/layout.lua: up
 if [ ! -f "$src/Stats.lua" ] || [ ! -f "$src/tests/stats.lua" ]; then echo "$src has no Stats.lua or tests/stats.lua: update LibBound (94 or later)" >&2; exit 1; fi
 # the rage bar scenario measures with L.Outside: LibBound 95 or later
 if ! grep -q "^function L.Outside" "$src/tests/layout.lua"; then echo "$src/tests/layout.lua has no L.Outside: update LibBound (95 or later)" >&2; exit 1; fi
+# the two-procs scenario (tests/react.scenario.lua) needs the cooldown sweep of LibBound 96 or later
+if ! grep -q "w.sweep" "$src/ReactiveWatch.lua"; then echo "$src/ReactiveWatch.lua has no cooldown sweep: update LibBound (96 or later)" >&2; exit 1; fi
 rm -rf "$dst"; mkdir -p "$dst"
 cp "$src/LibBound.xml" "$src/LICENSE" "$src"/*.lua "$dst/" # every LibBound file, so a new one needs no change here
 # the minimap button's libraries (LibBound.xml loads them)
