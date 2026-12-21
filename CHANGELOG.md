@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.3.0
 
 - **The rage bar keeps inside its box in the Blizzard and Flat skins.** The line at the fill's end was twice as thick as the bar: upright it stuck out left and right, and it lay as a pale band on the fill. Now it is as thick as the fill, and in Flat a thin line. The glow at full rage is a bright edge inside the bar instead of a rim round it. From LibBound 95.
 - **A wider plain rage bar with a glow at the fill's end** (Blizzard and Flat skins): 20 thick instead of 14, so "100" fits on it upright, and the fill ends in a bright edge with a soft glow that fades back into the fill and a little ahead of it. From LibBound 95.

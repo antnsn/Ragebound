@@ -25,7 +25,7 @@ Ragebound keeps Battle Shout up and your kit in order: a card when Battle Shout 
 ## Rage bar
 - **Your rage in a bar of its own**, with the number on it and a glow at full rage. Shown while you have rage or are in combat.
 - **Horizontal or vertical**, movable and resizable like the cards.
-- **Painted or flat**: painted in the Rage skin, plain in Blizzard and Flat, or pick Painted or Flat whatever the skin.
+- **Painted or flat**: painted in the Rage skin, plain in Blizzard and Flat (20 thick, with a glow at the fill's end), or pick Painted or Flat whatever the skin.
 
 ## Travel
 - **Press Escape**: beside the game menu you get your Hearthstone.
@@ -34,7 +34,7 @@ Ragebound keeps Battle Shout up and your kit in order: a card when Battle Shout 
 - **DoT timers** (DoTs page): your Rend, Sunder Armor and shouts on the target as bars, drawn by the game so they keep running in dungeons, and every mob you DoT in a frame of its own with a timer per DoT, your target framed.
 - **Dismiss a card**: right-click it, and it stays away until the problem is fixed.
 - **Riding or in town**: buff cards can wait while you're mounted or in a city or inn (Skin page, off by default).
-- **Revenge, Overpower and Execute**: each shows while you can press it, in combat too, as a painted icon that moves (or the game's icon); dimmed while rage is short, and a sound if you like. Procs page.
+- **Revenge, Overpower and Execute**: each shows while you can press it, in combat too, as a painted icon that moves (or the game's icon); dimmed while rage is short, and a sound if you like. One that procs again while it still cools down shows grey with the cooldown sweeping over it. Procs page.
 - **Buff key** (Extras page): out of combat, each press casts the next thing a card asks for.
 - **Well Rested and Well Fed**: a countdown before they run out, with a sound if you like.
 - **Camp Benefits**: a countdown before the campfire buff runs out, and which ticked camp features it lacks.
@@ -65,6 +65,21 @@ Ragebound is one of the Bound addons, one per class, built on the same core: Lig
 
 ## Changelog
 <!-- changelog:start -->
+### 0.3.0
+
+- **The rage bar keeps inside its box in the Blizzard and Flat skins.** The line at the fill's end was twice as thick as the bar: upright it stuck out left and right, and it lay as a pale band on the fill. Now it is as thick as the fill, and in Flat a thin line. The glow at full rage is a bright edge inside the bar instead of a rim round it. From LibBound 95.
+- **A wider plain rage bar with a glow at the fill's end** (Blizzard and Flat skins): 20 thick instead of 14, so "100" fits on it upright, and the fill ends in a bright edge with a soft glow that fades back into the fill and a little ahead of it. From LibBound 95.
+- **A new red for the rage bar** in the Blizzard and Flat skins (#BC4733). From LibBound 95.
+- **A second proc right after the first shows at once.** When you block again while Revenge still cools down (or the target dodges again while Overpower does), the icon used to stay hidden until the cooldown was over, so it came late or not at all. Now it shows grey with the cooldown sweeping over it, and lights up (with the sound, if on) when you can press it. From LibBound 96.
+- **Stats beside the character sheet** (new **Stats** page): a panel on the right of the character sheet with the stats your spec gears for (hit, crit, Strength, attack power and expertise for Arms and Fury; Stamina, armor, defense, block and hit for Protection). It picks the spec from your talent points; on the page you can pick another, and tick any row on or off. Hit reads `5.0% / 8%`: what you have and the cap, green once you reach it (the caps are settings). The first switch on the page, or `/rage stats`, turns the whole panel off. From LibBound 94.
+- **Your Rend, Sunder Armor and shouts on the target, with timers** (**DoTs** page): a bar per debuff. The game draws the timers, so they keep running in dungeon fights where addons can't read the target's debuffs. A debuff you haven't put on shows dim; the last 3 seconds pulse. From LibBound 81-82.
+- **No reminders while you're dead.** Cards stay hidden while you're dead or running back as a spirit, and come back once you're alive. From LibBound 67.
+- **A shorter Procs page.** **Painted** and **Sound** sit side by side under each ability, with what they do said once below. With Revenge, Overpower and Execute it ran past its bottom. From LibBound 93.
+- **Every mob you DoT, in a frame of its own.** Like DoTimer: a block per mob with a timer per DoT, your target framed, and a mob's raid mark and "focus" next to its name. Where Forever hides which mob is which (dungeons), it follows mobs by their nameplates: turn on enemy nameplates (V). `/rage dots` says for each DoT cast whether it was listed and why. Move it with the other frames; turn it off on the **DoTs** page. From LibBound 92-93.
+- **A right-click doesn't minimize the DoT frames** unless you turn on **Can be minimized** on the **DoTs** page (off by default). From LibBound 93.
+- **A tidier DoTs page.** The switch per debuff sits two to a row, only for debuffs you know. From LibBound 93.
+- **Options pages fit.** The Camp page's Enchanted Lute switch fits on one line, and the Rage bar page's note is no longer cut off. From LibBound 93.
+
 ### 0.2.5
 
 - **Options look clearer.** A choice with a few short values shows them side by side, a longer list opens as a dropdown. Sliders show their range, and a click on the number lets you type one. **Reset positions** asks for a second click. From LibBound 63-64.
