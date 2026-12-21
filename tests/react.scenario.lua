@@ -1,4 +1,4 @@
---@moods: usable nopower unknown off cooldown sound unlock secret options painted plain lateevent
+--@moods: usable nopower unknown off cooldown sound unlock secret options painted plain lateevent twoprocs
 -- Revenge, Overpower, Execute (Procs.lua, LibBound ReactiveWatch): shown while the game says the
 -- spell can be used (C_Spell.IsSpellUsable is not secret on Forever)
 local T = dofile(wb.dir .. "/tests/_warrior.lua")
@@ -43,12 +43,14 @@ elseif m == "cooldown" then
 	light(true, false)
 	wb.fire("UNIT_SPELLCAST_SUCCEEDED", "player", "cast-1", 6574)
 	wb.advance(0.1)
-	wb.check(not wb.shown(name), "just cast: hidden for its cooldown")
+	local w = ns.reactiveWatches[1]
+	wb.check(wb.shown(name), "just cast and usable still: shown")
+	wb.check(not w.loop:IsPlaying() and w.sweep:IsShown(), "but cooling: the still, with the cooldown on it")
 	wb.advance(5.2)
-	wb.check(wb.shown(name), "cooldown over and still usable: shown again")
+	wb.check(wb.shown(name) and w.loop:IsPlaying() and not w.sweep:IsShown(), "cooldown over and still usable: lit again")
 	wb.fire("UNIT_SPELLCAST_SUCCEEDED", "party1", "cast-2", 6574)
 	wb.advance(0.1)
-	wb.check(wb.shown(name), "someone else's cast does not count")
+	wb.check(wb.shown(name) and w.loop:IsPlaying() and not w.sweep:IsShown(), "someone else's cast does not count")
 elseif m == "sound" then
 	wb.expect("sound off by default", ns.db.revengeReactSound, false)
 	light(true, false)
@@ -100,6 +102,43 @@ elseif m == "lateevent" then
 	answer.usable = false
 	wb.advance(0.15)
 	wb.check(not wb.shown(name), "and gone as fast")
+elseif m == "twoprocs" then
+	-- a block, Revenge, and a second block while Revenge still cools down: the second proc must
+	-- show (unlit, with the cooldown running on it), and light up when the cooldown is over
+	local w = ns.reactiveWatches[1]
+	ns.db.revengeReactSound = true
+	ns.db.revengeReactArt = false
+	wb.combat(true)
+	light(true, false)
+	wb.check(wb.shown(name) and w.border:IsShown(), "first proc: shown and lit")
+	wb.expect("one sound for the first proc", played, 1)
+	wb.fire("UNIT_SPELLCAST_SUCCEEDED", "player", "cast-1", 6574)
+	light(false, false) -- the cast used the proc up
+	wb.check(not wb.shown(name), "Revenge cast, no proc left: hidden")
+	wb.advance(1)
+	light(true, false) -- the second block, 1 s into the 5 s cooldown
+	wb.check(wb.shown(name), "second proc during the cooldown: shown")
+	wb.check(not w.border:IsShown(), "but not lit: it cannot be pressed yet")
+	wb.check(w.sweep and w.sweep:IsShown(), "the cooldown runs on it")
+	wb.expect("no sound yet", played, 1)
+	wb.advance(2)
+	wb.check(wb.shown(name) and not w.border:IsShown(), "still cooling 3 s in: shown, unlit")
+	wb.advance(2.2)
+	wb.check(wb.shown(name) and w.border:IsShown(), "cooldown over, proc still there: lit")
+	wb.check(not (w.sweep and w.sweep:IsShown()), "and the cooldown is off it")
+	wb.expect("the sound when it can be pressed", played, 2)
+	-- a third proc with no cast in between changes nothing
+	light(true, false)
+	wb.check(wb.shown(name) and w.border:IsShown(), "another proc while lit: stays lit")
+	wb.expect("and no extra sound", played, 2)
+	-- a proc that runs out before the cooldown ends never lights up
+	wb.fire("UNIT_SPELLCAST_SUCCEEDED", "player", "cast-2", 6574)
+	light(true, false)
+	wb.check(wb.shown(name) and not w.border:IsShown(), "cast again with a proc waiting: shown, unlit")
+	light(false, false)
+	wb.advance(5.2)
+	wb.check(not wb.shown(name), "the proc ran out during the cooldown: hidden")
+	wb.expect("and no sound for it", played, 2)
 elseif m == "options" then
 	wb.slash("/rage")
 	for i, p in ipairs(ns.optionsState.pages) do if p.title == "Procs" then ns.optionsState.Select(i) end end
