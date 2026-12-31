@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **Buff key in combat.** In a fight the key did nothing. Now each press casts Battle Shout on you. The card goes away when the cast lands. From LibBound 97.
+
 ## 0.3.0
 
 - **The rage bar keeps inside its box in the Blizzard and Flat skins.** The line at the fill's end was twice as thick as the bar: upright it stuck out left and right, and it lay as a pale band on the fill. Now it is as thick as the fill, and in Flat a thin line. The glow at full rage is a bright edge inside the bar instead of a rim round it. From LibBound 95.
