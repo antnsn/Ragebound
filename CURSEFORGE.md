@@ -35,7 +35,7 @@ Ragebound keeps Battle Shout up and your kit in order: a card when Battle Shout 
 - **Dismiss a card**: right-click it, and it stays away until the problem is fixed.
 - **Riding or in town**: buff cards can wait while you're mounted or in a city or inn (Skin page, off by default).
 - **Revenge, Overpower and Execute**: each shows while you can press it, in combat too, as a painted icon that moves (or the game's icon); dimmed while rage is short, and a sound if you like. One that procs again while it still cools down shows grey with the cooldown sweeping over it. Procs page.
-- **Buff key** (Extras page): out of combat, each press casts the next thing a card asks for.
+- **Buff key** (Extras page): out of combat, each press casts the next thing a card asks for. In combat it casts Battle Shout.
 - **Well Rested and Well Fed**: a countdown before they run out, with a sound if you like.
 - **Camp Benefits**: a countdown before the campfire buff runs out, and which ticked camp features it lacks.
 - **Stats** (Stats page): the stats your spec gears for in a panel beside the character sheet, hit shown as `5.0% / 8%` against the cap. Tick the rows you want, or turn it off.

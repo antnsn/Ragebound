@@ -41,9 +41,18 @@ elseif m == "bind" then
 elseif m == "combat" then
 	wb.combat(true)
 	wb.advance(2)
-	wb.expect("the macro doesn't change in combat", key:GetAttribute("macrotext"), macro)
-	wb.check(key:GetAttribute("type") ~= "macro", "and the key casts nothing in combat")
+	-- in combat: Battle Shout, on every press (LibBound 97)
+	wb.expect("in combat the key casts Battle Shout", key:GetAttribute("macrotext"), "/cast [@player] Battle Shout")
+	wb.expect("as a macro", key:GetAttribute("type"), "macro")
+	wb.fire("UNIT_SPELLCAST_SUCCEEDED", "player", "cast-1", 6673)
+	wb.expect("no error from the cast", #wb.takeErrors(), 0)
 	wb.combat(false)
 	wb.advance(1)
-	wb.expect("it works again after the fight", key:GetAttribute("type"), "macro")
+	wb.expect("after the fight it is back to the cards", key:GetAttribute("macrotext"), macro)
+	wb.expect("as a macro still", key:GetAttribute("type"), "macro")
+	wb.ns.db.battleShout = false
+	wb.advance(1)
+	wb.combat(true)
+	wb.advance(2)
+	wb.check(key:GetAttribute("type") ~= "macro", "Battle Shout turned off: the key casts nothing in combat")
 end
