@@ -23,3 +23,4 @@ Ragebound does a few small warrior jobs for you. Each page below covers one of t
 - [Skins](skins.html): Rage, classic Blizzard or flat.
 - [DoT timers](dots.html): your Rend, Sunder Armor and shouts on the target with the time left, as bars.
 - [Stats](stats.html): the stats your spec gears for, in a panel beside the character sheet.
+- [Reminders](reminders.html): per buff, show its reminder always, only in a group, or not in a raid; and how early it warns.

@@ -62,7 +62,7 @@ No. The game does not let addons cast for you in combat. In combat the card is a
 Battle Shout costs 10 rage. Out of combat you often have none, so build some rage first. The game then lets the cast through.
 
 **Can I change the 30 seconds?**
-No. The time is fixed. Well-Rested and Well Fed have a slider (see [Well-Rested and Well Fed](well-rested-and-well-fed.html)).
+Yes: the page **Reminders** has a slider, from 30 seconds to 2 minutes. See [Reminders](reminders.html).
 
 **I turned When missing off and now the card never shows for a missing Battle Shout.**
 That is what the switch does. With it off, the card only shows for the last 30 seconds. The [buff key](buff-key.html) also skips a missing Battle Shout then, since it does what the cards ask for.
