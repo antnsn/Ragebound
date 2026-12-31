@@ -66,6 +66,12 @@ Ragebound is one of the Bound addons, one per class, built on the same core: Lig
 
 ## Changelog
 <!-- changelog:start -->
+### 0.4.0
+
+- **Buff key in combat.** In a fight the key did nothing. Now each press casts Battle Shout on you. The card goes away when the cast lands. From LibBound 97.
+- **Show when, per reminder** (new **Reminders** page): **Always** (default), **Only in a group** (party or raid) or **Hide in raid**. While it says no there is no card, no warning, and the buff key skips it. For Battle Shout, Weapon stone, Well-Rested, Well Fed and Camp Benefits. From LibBound 98.
+- **Warn with time left** (**Reminders** page): a slider for Battle Shout, 0.5 (30 seconds) to 2 minutes. It was fixed at 0.5 min (30 seconds), which is still the default. From LibBound 98.
+
 ### 0.3.0
 
 - **The rage bar keeps inside its box in the Blizzard and Flat skins.** The line at the fill's end was twice as thick as the bar: upright it stuck out left and right, and it lay as a pale band on the fill. Now it is as thick as the fill, and in Flat a thin line. The glow at full rage is a bright edge inside the bar instead of a rim round it. From LibBound 95.
