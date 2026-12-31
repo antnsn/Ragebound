@@ -27,6 +27,7 @@ for _, b in ipairs(BUFFS) do
 	ns.MakeBuffTimer({
 		key = b.key, point = b.key .. "Point", frameName = b.frame,
 		label = b.label, icon = b.icon, art = b.art,
+		warnTime = { min = 0.5, max = 2, step = 0.5 }, -- the shout lasts 3 minutes
 		names = function() return { BuffName(b.list, b.label) } end,
 		active = function() return ns.BestRank(b.list) ~= nil end,
 		cast = function() return Name(b.list) end,
